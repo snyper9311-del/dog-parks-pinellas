@@ -1,5 +1,12 @@
 {
   "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+    {
+      "source": "/park",
+      "destination": "/park/index.html"
+    },
+    {
+      "source": "/park/(.*)",
+      "destination": "/park/index.html"
+    }
   ]
 }

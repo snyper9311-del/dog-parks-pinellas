@@ -3,8 +3,11 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
+  // The dog parks app lives at /park; the site root is the static landing page in landing/
+  base: '/park/',
   build: {
-    outDir: 'dist',
+    outDir: 'dist/park',
+    emptyOutDir: true,
     sourcemap: false,
     rollupOptions: {
       output: {
