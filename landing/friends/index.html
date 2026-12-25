@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet the friends | Adventures with Shadow</title>
+<meta name="description" content="Meet Shadow, Brandy, Flutter and all the friends of Blossom Valley from the kids' cartoon Adventures with Shadow.">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#FFF7DD,#14203f);--card:light-dark(#ffffff,#1f2d55);--ink:light-dark(#1B2A55,#FFF3CF);--soft:light-dark(#4a5578,#c9d3ef);--gold:#FFC93C;--orange:#E07A12;--blue:#2E7FD0;--sky:#59B3E0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:repeating-conic-gradient(from 0deg at 50% 60%,#59B3E0 0 10deg,#7cc4ea 10deg 20deg);padding:28px 16px 34px;text-align:center}
+header img{width:min(440px,80vw);height:auto;filter:drop-shadow(0 6px 10px rgba(27,42,85,.3))}
+header p{font-family:Fredoka,sans-serif;font-weight:600;font-size:clamp(18px,3vw,24px);color:#1B2A55;margin:8px auto 0;max-width:640px;background:#FFE9A8;border-radius:999px;padding:6px 18px;display:inline-block}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 48px}
+section{margin-bottom:40px}
+section>h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+section>p{color:var(--soft);margin:0 0 18px;max-width:68ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.stars{grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))}
+.card{background:var(--card);border-radius:22px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 6px 0 var(--orange);display:flex;flex-direction:column;cursor:zoom-in;text-align:left;padding:0;color:inherit;font:inherit}
+.card:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.card img{width:100%;aspect-ratio:16/9;object-fit:cover;background:#f6f1e3;display:block}
+.card div{padding:14px 18px 18px}
+.card h3{font-size:24px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline}
+.card h3 span{font-family:Nunito,sans-serif;font-size:14px;font-weight:700;color:var(--soft)}
+.card p{margin:6px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:#FFE9A8;color:#1B2A55;border-radius:999px;padding:3px 12px}
+.tag.ep{background:var(--sky);color:#0d2445}
+dialog{border:0;border-radius:20px;padding:0;max-width:min(1100px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,18,40,.75)}
+dialog img{width:100%;display:block}
+dialog .cap{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 16px}
+dialog button{font:600 16px Fredoka,sans-serif;background:var(--gold);color:#1B2A55;border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 32px}
+footer a{display:inline-block;margin-bottom:10px;font:600 17px Fredoka,sans-serif;background:#1B2A55;color:#fff;text-decoration:none;padding:10px 20px;border-radius:999px}
+</style>
+<header>
+<a href="/"><img src="/friends/img/logo.png" alt="Adventures with Shadow" width="700" height="485"></a>
+<br><p>Meet the friends of Blossom Valley</p>
+</header>
+<main>
+<section>
+<h2>The stars</h2>
+<p>Shadow leads every episode. Brandy is his best friend and sidekick, and Flutter is the butterfly whose journey starts the series.</p>
+<div class="grid stars" id="stars"></div>
+</section>
+<section>
+<h2>New friends in Season 1</h2>
+<p>Each one is introduced in their own episode and can come back later in the season. These are first-look designs for Season 1.</p>
+<div class="grid" id="friends"></div>
+</section>
+</main>
+<footer><a href="/">← Back to Adventures with Shadow</a><div>© 2026 Adventures with Shadow</div></footer>
+<dialog id="dlg"><img id="big" alt=""><div class="cap"><strong id="bigname"></strong><button id="close" type="button">Close</button></div></dialog>
+<script>
+{
+const stars=[
+ {id:'shadow',name:'Shadow',kind:'German Shepherd puppy, about 6 months',about:'Brave, excitable and loving. Acts first, thinks later, and wants to be a big helpful dog. Super Sniff, Radar Ears and Tail Propeller.',ep:'Every episode'},
+ {id:'brandy',name:'Brandy',kind:'Orange tabby kitten',about:'Careful, clever and a little bit fussy. Plans every step, hates getting wet, and secretly loves Shadow\'s messes.',ep:'Every episode'},
+ {id:'flutter',name:'Flutter',kind:'Monarch butterfly',about:'Hatches on the porch in the very first episode and needs Shadow\'s help to join the Long Flight.',ep:'Episodes 1 and 10'}];
+const friends=[
+ {id:'pip',name:'Pip',kind:'Red squirrel',about:'Bouncy and forgetful. Buried her winter acorns somewhere and can\'t remember where.',ep:'Episode 2'},
+ {id:'henrietta',name:'Henrietta',kind:'Mother hen and her chicks',about:'Kind and protective. Her chicks are scared of Shadow\'s brand-new big howl.',ep:'Episode 3'},
+ {id:'hazel',name:'Hazel',kind:'Baby hedgehog',about:'Shy and lost. She is the spooky thump-thump on the porch at night.',ep:'Episode 4'},
+ {id:'puddleducks',name:'The Puddleducks',kind:'Mother duck and ducklings',about:'A duck family split up by a storm flooding the Babbling Brook.',ep:'Episode 5'},
+ {id:'tortoise',name:'Grandpa Tortoise',kind:'Old tortoise',about:'Slow, patient and wise. Knows every secret path in Blossom Valley.',ep:'Episode 7'},
+ {id:'biscuit',name:'Biscuit',kind:'Beagle puppy',about:'The new puppy next door, who would really like a turn with Shadow\'s red ball.',ep:'Episode 8'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const card=c=>`<button class="card" type="button" data-id="${c.id}" data-name="${esc(c.name)}"><img src="/friends/img/${c.id}.jpg" alt="${esc(c.name)}, ${esc(c.kind)}" loading="lazy" width="1200" height="675"><div><h3>${esc(c.name)} <span>${esc(c.kind)}</span></h3><p>${esc(c.about)}</p><span class="tag ep">${esc(c.ep)}</span></div></button>`;
+document.getElementById('stars').innerHTML=stars.map(card).join('');
+document.getElementById('friends').innerHTML=friends.map(card).join('');
+const dlg=document.getElementById('dlg'),big=document.getElementById('big'),bn=document.getElementById('bigname');
+document.addEventListener('click',e=>{const b=e.target.closest('.card');if(!b)return;big.src=`/friends/img/${b.dataset.id}.jpg`;big.alt=b.dataset.name;bn.textContent=b.dataset.name;dlg.showModal();});
+document.getElementById('close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
+}
+</script>
+</body>
+</html>
