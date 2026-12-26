@@ -11,9 +11,10 @@ export function initGA4(): void {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ;(window as any).dataLayer = (window as any).dataLayer || []
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  ;(window as any).gtag = function (...args: unknown[]) {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    ;(window as any).dataLayer.push(args)
+  ;(window as any).gtag = function () {
+    // Google's tag only reads `arguments` objects here; a plain array (rest args) is silently ignored
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any, prefer-rest-params
+    ;(window as any).dataLayer.push(arguments)
   }
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   ;(window as any).gtag('js', new Date())
